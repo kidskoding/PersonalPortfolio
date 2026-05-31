@@ -444,39 +444,62 @@ export default function Portfolio() {
       </Section>
 
       {/* CONTACT */}
-      <Section id="contact" style={{ padding: "80px 24px 100px", maxWidth: "660px", margin: "0 auto" }}>
+      <Section id="contact" style={{ background: "#f5f3ff", padding: "80px 24px 100px", maxWidth: "100%", margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
-          <span style={{ fontSize: "13px", fontWeight: 600, color: "#3b82f6", letterSpacing: "2px", textTransform: "uppercase" }}>Say hello</span>
-          <h2 style={{ fontFamily: "'Fraunces', serif", fontWeight: 900, fontSize: "clamp(32px, 5vw, 48px)", letterSpacing: "-1px", marginTop: "8px", color: "#0f172a" }}>
+          <span style={{
+            display:"inline-flex", alignItems:"center", gap:"6px",
+            background:"rgba(139,92,246,0.12)", color:"#7c3aed",
+            fontSize:"12px", fontWeight:800, letterSpacing:"2px",
+            textTransform:"uppercase", borderRadius:"100px",
+            padding:"4px 14px", border:"1.5px solid rgba(139,92,246,0.25)",
+            marginBottom:"10px",
+          }}>
+            <StarIcon /> Say hello
+          </span>
+          <h2 style={{ fontFamily:"'Nunito', sans-serif", fontWeight:900, fontSize:"clamp(32px, 5vw, 48px)", letterSpacing:"-1px", marginTop:"8px", color:"#2e1065" }}>
             Contact
           </h2>
-          <p style={{ color: "#64748b", marginTop: "12px", fontSize: "16px" }}>I'd love to connect — whether it's to collaborate, learn, or just chat!</p>
+          <p style={{ color:"#5b21b6", marginTop:"12px", fontSize:"16px", fontWeight:500 }}>I'd love to connect — whether it's to collaborate, learn, or just chat!</p>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <a className="contact-card" href={`mailto:${portfolioData.contact.email}`}>
-            <div style={{ width: "48px", height: "48px", background: "#eff6ff", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center", color: "#3b82f6", flexShrink: 0 }}>
+            <div style={{
+              width:"48px", height:"48px",
+              background:"linear-gradient(135deg, #ede9fe, #ddd6fe)",
+              borderRadius:"16px",
+              display:"flex", alignItems:"center", justifyContent:"center",
+              color:"#7c3aed", flexShrink:0,
+              border:"1.5px solid rgba(196,181,253,0.5)",
+            }}>
               <Mail size={22} />
             </div>
             <div>
-              <div style={{ fontSize: "12px", fontWeight: 600, color: "#94a3b8", letterSpacing: "1px", textTransform: "uppercase", marginBottom: "2px" }}>Email</div>
-              <div style={{ fontWeight: 600, color: "#1e293b", fontSize: "15px" }}>{portfolioData.contact.email}</div>
+              <div style={{ fontSize:"11px", fontWeight:800, color:"#a78bfa", letterSpacing:"1.5px", textTransform:"uppercase", marginBottom:"2px" }}>Email</div>
+              <div style={{ fontWeight:700, color:"#2e1065", fontSize:"15px" }}>{portfolioData.contact.email}</div>
             </div>
           </a>
 
           <a className="contact-card" href={portfolioData.contact.github} target="_blank" rel="noopener noreferrer">
-            <div style={{ width: "48px", height: "48px", background: "#f1f5f9", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center", color: "#334155", flexShrink: 0 }}>
+            <div style={{
+              width:"48px", height:"48px",
+              background:"linear-gradient(135deg, #ede9fe, #ddd6fe)",
+              borderRadius:"16px",
+              display:"flex", alignItems:"center", justifyContent:"center",
+              color:"#7c3aed", flexShrink:0,
+              border:"1.5px solid rgba(196,181,253,0.5)",
+            }}>
               <GitHubIcon />
             </div>
             <div>
-              <div style={{ fontSize: "12px", fontWeight: 600, color: "#94a3b8", letterSpacing: "1px", textTransform: "uppercase", marginBottom: "2px" }}>GitHub</div>
-              <div style={{ fontWeight: 600, color: "#1e293b", fontSize: "15px" }}>github.com/Harshi2007176</div>
+              <div style={{ fontSize:"11px", fontWeight:800, color:"#a78bfa", letterSpacing:"1.5px", textTransform:"uppercase", marginBottom:"2px" }}>GitHub</div>
+              <div style={{ fontWeight:700, color:"#2e1065", fontSize:"15px" }}>github.com/Harshi2007176</div>
             </div>
           </a>
         </div>
 
-        <p style={{ textAlign: "center", color: "#94a3b8", fontSize: "14px", marginTop: "40px" }}>
-          Made with 💙 by Harshini Bondila
+        <p style={{ textAlign:"center", color:"#9333ea", fontSize:"13px", marginTop:"40px", fontWeight:700, display:"flex", alignItems:"center", justifyContent:"center", gap:"6px" }}>
+          Made with <Heart size={14} style={{ fill:"#9333ea", stroke:"#9333ea" }} /> by Harshini Bondila
         </p>
       </Section>
     </div>
