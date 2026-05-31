@@ -327,49 +327,68 @@ export default function Portfolio() {
       </section>
 
       {/* ABOUT */}
-      <Section id="about" style={{ padding: "80px 24px", maxWidth: "860px", margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: "48px" }}>
-          <span style={{ fontSize: "13px", fontWeight: 600, color: "#3b82f6", letterSpacing: "2px", textTransform: "uppercase" }}>Who I am</span>
-          <h2 style={{ fontFamily: "'Fraunces', serif", fontWeight: 900, fontSize: "clamp(32px, 5vw, 48px)", letterSpacing: "-1px", marginTop: "8px", color: "#0f172a" }}>
+      <Section id="about" style={{ background: "#f5f3ff", padding: "80px 24px", maxWidth: "100%", margin: "0 auto" }}>
+        <div style={{ textAlign:"center", marginBottom:"48px" }}>
+          <span style={{
+            display:"inline-flex", alignItems:"center", gap:"6px",
+            background:"rgba(139,92,246,0.12)", color:"#7c3aed",
+            fontSize:"12px", fontWeight:800, letterSpacing:"2px",
+            textTransform:"uppercase", borderRadius:"100px",
+            padding:"4px 14px", border:"1.5px solid rgba(139,92,246,0.25)",
+            marginBottom:"10px",
+          }}>
+            <StarIcon /> Who I am
+          </span>
+          <h2 style={{ fontFamily:"'Nunito', sans-serif", fontWeight:900, fontSize:"clamp(32px, 5vw, 48px)", letterSpacing:"-1px", marginTop:"8px", color:"#2e1065" }}>
             About Me
           </h2>
         </div>
 
         <div style={{
-          background: "white", borderRadius: "24px",
+          background: "rgba(255,255,255,0.75)",
+          borderRadius: "24px",
           padding: "clamp(28px, 5vw, 48px)",
-          boxShadow: "0 4px 40px rgba(59,130,246,0.08)",
-          border: "1px solid #e0eaff",
+          boxShadow: "0 8px 32px rgba(109,40,217,0.1)",
+          border: "2px solid rgba(255,255,255,0.95)",
           display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px",
         }}>
           <div>
-            <p style={{ fontSize: "16px", lineHeight: 1.85, color: "#475569", marginBottom: "24px" }}>
+            <p style={{ fontSize:"15px", lineHeight:1.85, color:"#4c1d95", opacity:0.85, marginBottom:"24px", fontWeight:500 }}>
               {portfolioData.bio}
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-              {portfolioData.hobbies.map((h, i) => (
-                <span key={i} className="hobby-tag">{h}</span>
-              ))}
+            <div style={{ display:"flex", flexWrap:"wrap", gap:"8px" }}>
+              {portfolioData.hobbies.map((h, i) => {
+                const icons = [<Dumbbell size={13} />, <Film size={13} />, <Laptop size={13} />];
+                return (
+                  <span key={i} className="hobby-tag">
+                    {icons[i]} {h}
+                  </span>
+                );
+              })}
             </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
             {[
-              { icon: "🎓", label: "University", value: "UT Dallas" },
-              { icon: "📚", label: "Major", value: "Computer Science" },
-              { icon: "🌱", label: "Year", value: "Freshman (2024–2028)" },
-              { icon: "📍", label: "Location", value: "Dallas, TX" },
+              { icon: <GraduationCap size={18} />, label: "University", value: "UT Dallas" },
+              { icon: <BookOpen size={18} />, label: "Major", value: "Computer Science" },
+              { icon: <Calendar size={18} />, label: "Year", value: "Freshman (2024–2028)" },
+              { icon: <MapPin size={18} />, label: "Location", value: "Dallas, TX" },
             ].map((item, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: "14px" }}>
                 <div style={{
-                  width: "44px", height: "44px", background: "#eff6ff",
-                  borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: "20px", flexShrink: 0,
+                  width:"40px", height:"40px",
+                  background:"linear-gradient(135deg, #ede9fe, #ddd6fe)",
+                  borderRadius:"14px",
+                  display:"flex", alignItems:"center", justifyContent:"center",
+                  flexShrink:0,
+                  border:"1.5px solid rgba(196,181,253,0.5)",
+                  color:"#7c3aed",
                 }}>
                   {item.icon}
                 </div>
                 <div>
-                  <div style={{ fontSize: "11px", fontWeight: 600, color: "#94a3b8", letterSpacing: "1px", textTransform: "uppercase" }}>{item.label}</div>
-                  <div style={{ fontSize: "15px", fontWeight: 600, color: "#1e293b" }}>{item.value}</div>
+                  <div style={{ fontSize:"10px", fontWeight:800, color:"#a78bfa", letterSpacing:"1.5px", textTransform:"uppercase" }}>{item.label}</div>
+                  <div style={{ fontSize:"14px", fontWeight:700, color:"#2e1065" }}>{item.value}</div>
                 </div>
               </div>
             ))}
