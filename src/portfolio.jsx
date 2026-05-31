@@ -125,7 +125,7 @@ export default function Portfolio() {
   const navLinks = ["home", "about", "skills", "contact"];
 
   return (
-    <div style={{ fontFamily: "'DM Sans', sans-serif", background: "#f8faff", minHeight: "100vh", color: "#1e293b" }}>
+    <div style={{ fontFamily: "'Nunito', sans-serif", background: "#f5f3ff", minHeight: "100vh", color: "#2e1065" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -226,15 +226,15 @@ export default function Portfolio() {
       {/* NAV */}
       <nav style={{
         position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-        background: "rgba(248,250,255,0.9)",
+        background: "rgba(255,255,255,0.6)",
         backdropFilter: "blur(16px)",
-        borderBottom: "1px solid rgba(224,234,255,0.8)",
+        borderBottom: "2px solid rgba(255,255,255,0.7)",
         padding: "0 24px",
         height: "64px",
         display: "flex", alignItems: "center", justifyContent: "space-between",
       }}>
-        <span style={{ fontFamily: "'Fraunces', serif", fontWeight: 900, fontSize: "22px", color: "#1e293b", letterSpacing: "-0.5px" }}>
-          HB<span style={{ color: "#3b82f6" }}>.</span>
+        <span style={{ fontFamily: "'Nunito', sans-serif", fontWeight: 900, fontSize: "18px", color: "#4c1d95", letterSpacing: "-0.5px" }}>
+          Harshini <span style={{ color: "#8b5cf6" }}>Bondila</span>
         </span>
         <div style={{ display: "flex", gap: "4px" }}>
           {navLinks.map(link => (
