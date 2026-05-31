@@ -76,7 +76,7 @@ function SkillBar({ skill, index }) {
   );
 }
 
-function Section({ id, children, style = {} }) {
+function Section({ id, children, style = {}, innerStyle = {} }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -95,7 +95,9 @@ function Section({ id, children, style = {} }) {
       transition: "opacity 0.7s ease, transform 0.7s ease",
       ...style
     }}>
-      {children}
+      <div style={innerStyle}>
+        {children}
+      </div>
     </section>
   );
 }
@@ -330,7 +332,10 @@ export default function Portfolio() {
       </section>
 
       {/* ABOUT */}
-      <Section id="about" style={{ background: "#f5f3ff", padding: "80px 24px", maxWidth: "100%", margin: "0 auto" }}>
+      <Section id="about"
+        style={{ background: "#f5f3ff" }}
+        innerStyle={{ padding: "80px 24px", maxWidth: "860px", margin: "0 auto" }}
+      >
         <div style={{ textAlign:"center", marginBottom:"48px" }}>
           <span style={{
             display:"inline-flex", alignItems:"center", gap:"6px",
@@ -400,7 +405,10 @@ export default function Portfolio() {
       </Section>
 
       {/* SKILLS */}
-      <Section id="skills" style={{ background: "#ede9fe", padding: "80px 24px", maxWidth: "100%", margin: "0 auto" }}>
+      <Section id="skills"
+        style={{ background: "#ede9fe" }}
+        innerStyle={{ padding: "80px 24px", maxWidth: "860px", margin: "0 auto" }}
+      >
         <div style={{ maxWidth: "860px", margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
           <span style={{
@@ -444,7 +452,10 @@ export default function Portfolio() {
       </Section>
 
       {/* CONTACT */}
-      <Section id="contact" style={{ background: "#f5f3ff", padding: "80px 24px 100px", maxWidth: "100%", margin: "0 auto" }}>
+      <Section id="contact"
+        style={{ background: "#f5f3ff" }}
+        innerStyle={{ padding: "80px 24px 100px", maxWidth: "660px", margin: "0 auto" }}
+      >
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
           <span style={{
             display:"inline-flex", alignItems:"center", gap:"6px",
