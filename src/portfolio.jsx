@@ -127,7 +127,7 @@ export default function Portfolio() {
   return (
     <div style={{ fontFamily: "'DM Sans', sans-serif", background: "#f8faff", minHeight: "100vh", color: "#1e293b" }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Fraunces:wght@700;900&family=DM+Mono:wght@400;500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         @keyframes fadeUp {
@@ -162,61 +162,64 @@ export default function Portfolio() {
           letter-spacing: 0.5px;
           text-transform: capitalize;
         }
-        .nav-link:hover { color: #3b82f6; background: #eff6ff; }
-        .nav-link.active { color: #3b82f6; background: #eff6ff; font-weight: 600; }
+        .nav-link:hover { color: #7c3aed; background: #ede9fe; }
+        .nav-link.active { color: #7c3aed; background: #ede9fe; font-weight: 700; }
         .btn-primary {
-          background: linear-gradient(135deg, #3b82f6, #2563eb);
+          background: linear-gradient(135deg, #9333ea, #7c3aed);
           color: white;
           border: none;
-          padding: 14px 32px;
+          padding: 13px 30px;
           border-radius: 100px;
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'Nunito', sans-serif;
           font-size: 15px;
-          font-weight: 600;
+          font-weight: 800;
           cursor: pointer;
           transition: all 0.25s ease;
-          box-shadow: 0 4px 20px rgba(59,130,246,0.3);
-          letter-spacing: 0.3px;
+          box-shadow: 0 6px 20px rgba(124,58,237,0.4), 0 2px 0 #6d28d9;
+          letter-spacing: 0.2px;
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(59,130,246,0.4); background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(124,58,237,0.45), 0 2px 0 #6d28d9; }
         .btn-outline {
-          background: white;
-          color: #3b82f6;
-          border: 2px solid #3b82f6;
-          padding: 12px 28px;
+          background: rgba(255,255,255,0.65);
+          backdrop-filter: blur(8px);
+          color: #7c3aed;
+          border: 2px solid rgba(139,92,246,0.55);
+          padding: 11px 28px;
           border-radius: 100px;
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'Nunito', sans-serif;
           font-size: 15px;
-          font-weight: 600;
+          font-weight: 800;
           cursor: pointer;
           transition: all 0.25s ease;
           text-decoration: none;
           display: inline-block;
         }
-        .btn-outline:hover { background: #eff6ff; transform: translateY(-2px); }
+        .btn-outline:hover { background: rgba(255,255,255,0.85); transform: translateY(-2px); }
         .contact-card {
-          background: white;
-          border-radius: 18px;
-          padding: 24px 28px;
+          background: rgba(255,255,255,0.75);
+          border-radius: 20px;
+          padding: 18px 24px;
           display: flex;
           align-items: center;
           gap: 16px;
-          box-shadow: 0 4px 24px rgba(59,130,246,0.07);
-          border: 1px solid #e0eaff;
+          box-shadow: 0 4px 20px rgba(109,40,217,0.08);
+          border: 2px solid rgba(255,255,255,0.95);
           text-decoration: none;
           color: inherit;
           transition: all 0.25s ease;
         }
-        .contact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(59,130,246,0.14); border-color: #93c5fd; }
+        .contact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(109,40,217,0.15); }
         .hobby-tag {
-          background: #eff6ff;
-          color: #3b82f6;
-          border: 1px solid #bfdbfe;
+          background: #ede9fe;
+          color: #6d28d9;
+          border: 1.5px solid #ddd6fe;
           border-radius: 100px;
-          padding: 6px 16px;
+          padding: 5px 13px;
           font-size: 13px;
-          font-weight: 500;
-          display: inline-block;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
         }
       `}</style>
 
