@@ -417,7 +417,7 @@ export default function Portfolio() {
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <a className="contact-card" href={`mailto:${portfolioData.contact.email}`}>
             <div style={{ width: "48px", height: "48px", background: "#eff6ff", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center", color: "#3b82f6", flexShrink: 0 }}>
-              <EmailIcon />
+              <Mail size={22} />
             </div>
             <div>
               <div style={{ fontSize: "12px", fontWeight: 600, color: "#94a3b8", letterSpacing: "1px", textTransform: "uppercase", marginBottom: "2px" }}>Email</div>
@@ -427,7 +427,7 @@ export default function Portfolio() {
 
           <a className="contact-card" href={portfolioData.contact.github} target="_blank" rel="noopener noreferrer">
             <div style={{ width: "48px", height: "48px", background: "#f1f5f9", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center", color: "#334155", flexShrink: 0 }}>
-              <GithubIcon />
+              <GitHubIcon />
             </div>
             <div>
               <div style={{ fontSize: "12px", fontWeight: 600, color: "#94a3b8", letterSpacing: "1px", textTransform: "uppercase", marginBottom: "2px" }}>GitHub</div>
