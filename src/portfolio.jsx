@@ -149,7 +149,7 @@ export default function Portfolio() {
         }
         .nav-link {
           text-decoration: none;
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'Nunito', sans-serif;
           font-size: 14px;
           font-weight: 500;
           color: #64748b;
