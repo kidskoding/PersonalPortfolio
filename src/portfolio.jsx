@@ -409,7 +409,6 @@ export default function Portfolio() {
         style={{ background: "#ede9fe" }}
         innerStyle={{ padding: "80px 24px", maxWidth: "860px", margin: "0 auto" }}
       >
-        <div style={{ maxWidth: "860px", margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
           <span style={{
             display:"inline-flex", alignItems:"center", gap:"6px",
@@ -447,7 +446,6 @@ export default function Portfolio() {
             <div style={{ fontWeight:800, color:"#4c1d95", fontSize:"14px", marginBottom:"3px" }}>Always learning</div>
             <div style={{ color:"#6d28d9", fontSize:"13px", fontWeight:500 }}>Exploring data structures, algorithms, and more as a CS freshman — just getting started!</div>
           </div>
-        </div>
         </div>
       </Section>
 
