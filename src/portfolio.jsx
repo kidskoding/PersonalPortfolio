@@ -226,6 +226,9 @@ export default function Portfolio() {
           align-items: center;
           gap: 6px;
         }
+        @media (max-width: 600px) {
+          .about-grid { grid-template-columns: 1fr !important; }
+        }
       `}</style>
 
       {/* NAV */}
