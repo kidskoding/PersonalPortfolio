@@ -249,69 +249,66 @@ export default function Portfolio() {
       <section id="home" style={{
         minHeight: "100vh",
         display: "flex", alignItems: "center", justifyContent: "center",
-        padding: "80px 24px 48px",
+        padding: "80px 24px 0px",
         position: "relative",
         overflow: "hidden",
+        background: "#c4b5fd",
       }}>
-        {/* Background decoration */}
-        <div style={{
-          position: "absolute", top: "10%", right: "5%",
-          width: "420px", height: "420px",
-          background: "radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%)",
-          borderRadius: "50%",
-          pointerEvents: "none",
-        }} />
-        <div style={{
-          position: "absolute", bottom: "15%", left: "2%",
-          width: "280px", height: "280px",
-          background: "radial-gradient(circle, rgba(96,165,250,0.07) 0%, transparent 70%)",
-          borderRadius: "50%",
-          pointerEvents: "none",
-        }} />
+        {/* Blob SVGs */}
+        <svg style={{ position:"absolute", top:"-50px", right:"-40px", width:"240px", height:"240px", opacity:0.5, pointerEvents:"none" }} viewBox="0 0 200 200">
+          <path fill="#a78bfa" d="M44,-62C56,-52,63,-36,68,-19C73,-2,76,16,70,31C64,46,49,58,33,65C17,72,-1,73,-18,68C-35,63,-51,51,-61,36C-71,21,-75,2,-70,-15C-65,-32,-51,-47,-36,-57C-21,-67,-5,-72,11,-70C27,-68,32,-72,44,-62Z" transform="translate(100 100)"/>
+        </svg>
+        <svg style={{ position:"absolute", bottom:"-30px", left:"-20px", width:"180px", height:"180px", opacity:0.4, pointerEvents:"none" }} viewBox="0 0 200 200">
+          <path fill="#ddd6fe" d="M38,-54C48,-44,54,-29,58,-13C62,3,64,20,57,33C50,46,35,55,19,61C3,67,-14,70,-28,64C-42,58,-53,43,-59,27C-65,11,-66,-6,-60,-21C-54,-36,-41,-49,-27,-57C-13,-65,2,-68,16,-63C30,-58,28,-64,38,-54Z" transform="translate(100 100)"/>
+        </svg>
+
+        {/* Star sparkles */}
+        <svg style={{ position:"absolute", top:"80px", left:"60px", width:"20px", height:"20px", opacity:0.7, pointerEvents:"none" }} viewBox="0 0 24 24" fill="#7c3aed"><path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5Z"/></svg>
+        <svg style={{ position:"absolute", top:"120px", right:"70px", width:"14px", height:"14px", opacity:0.5, pointerEvents:"none" }} viewBox="0 0 24 24" fill="#a78bfa"><path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5Z"/></svg>
+        <svg style={{ position:"absolute", bottom:"80px", right:"50px", width:"18px", height:"18px", opacity:0.6, pointerEvents:"none" }} viewBox="0 0 24 24" fill="#8b5cf6"><path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5Z"/></svg>
 
         <div style={{ maxWidth: "680px", textAlign: "center", animation: "fadeUp 0.8s ease both" }}>
-          {/* Avatar */}
+          {/* Avatar — blobby frame */}
           <div style={{
             width: "100px", height: "100px",
-            background: "linear-gradient(135deg, #60a5fa, #3b82f6, #2563eb)",
-            borderRadius: "50%",
-            margin: "0 auto 32px",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: "40px",
-            boxShadow: "0 8px 32px rgba(59,130,246,0.3)",
-            animation: "float 4s ease-in-out infinite",
-          }}>
-            👩‍💻
-          </div>
+            background: "linear-gradient(135deg, #ede9fe, #ddd6fe, #c4b5fd)",
+            borderRadius: "62% 38% 46% 54% / 60% 44% 56% 40%",
+            border: "3px solid rgba(255,255,255,0.9)",
+            boxShadow: "0 0 0 6px rgba(255,255,255,0.4), 0 8px 28px rgba(109,40,217,0.25)",
+            margin: "0 auto 20px",
+            overflow: "hidden",
+          }} />
 
           <div style={{
-            display: "inline-flex", alignItems: "center", gap: "8px",
-            background: "#eff6ff", border: "1px solid #bfdbfe",
+            display: "inline-flex", alignItems: "center", gap: "7px",
+            background: "rgba(255,255,255,0.65)",
+            backdropFilter: "blur(12px)",
+            border: "2px solid rgba(255,255,255,0.85)",
             borderRadius: "100px", padding: "6px 16px",
             marginBottom: "20px",
             animation: "fadeUp 0.8s ease 0.1s both",
           }}>
-            <span style={{ width: "8px", height: "8px", background: "#22c55e", borderRadius: "50%", animation: "pulse 2s infinite" }} />
-            <span style={{ fontSize: "13px", fontWeight: 500, color: "#3b82f6" }}>CS Freshman @ UT Dallas</span>
+            <span style={{ width:"8px", height:"8px", background:"#4ade80", borderRadius:"50%", boxShadow:"0 0 6px #4ade80", animation:"pulse 2s infinite", flexShrink:0 }} />
+            <span style={{ fontSize:"13px", fontWeight:800, color:"#6d28d9" }}>CS Freshman @ UT Dallas</span>
           </div>
 
           <h1 style={{
-            fontFamily: "'Fraunces', serif",
+            fontFamily: "'Nunito', sans-serif",
             fontWeight: 900,
             fontSize: "clamp(42px, 8vw, 72px)",
             lineHeight: 1.05,
-            letterSpacing: "-2px",
-            color: "#0f172a",
+            letterSpacing: "-1.5px",
+            color: "#2e1065",
             marginBottom: "16px",
             animation: "fadeUp 0.8s ease 0.2s both",
           }}>
             Harshini<br />
-            <span style={{ color: "#3b82f6" }}>Bondila</span>
+            <span style={{ color: "#7c3aed" }}>Bondila</span>
           </h1>
 
           <p style={{
-            fontSize: "18px", color: "#64748b", lineHeight: 1.7,
-            marginBottom: "40px", fontWeight: 400,
+            fontSize: "17px", color: "#5b21b6", lineHeight: 1.7,
+            marginBottom: "36px", fontWeight: 600,
             animation: "fadeUp 0.8s ease 0.3s both",
           }}>
             Passionate about writing clean code, solving problems,<br />and building things that matter.
@@ -322,6 +319,11 @@ export default function Portfolio() {
             <button className="btn-outline" onClick={() => scrollTo("about")}>About me</button>
           </div>
         </div>
+
+        {/* Wavy divider */}
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" style={{ position:"absolute", bottom:0, left:0, right:0, width:"100%", display:"block" }} xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,24 C240,48 480,0 720,24 C960,48 1200,0 1440,24 L1440,48 L0,48 Z" fill="#f5f3ff"/>
+        </svg>
       </section>
 
       {/* ABOUT */}
