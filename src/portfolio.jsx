@@ -8,9 +8,9 @@ const portfolioData = {
   bio: "Hey! I'm Harshini — a Computer Science freshman at the University of Texas at Dallas. I'm passionate about building things with code, always eager to learn, and constantly exploring what technology can do. When I'm not debugging, you'll find me at the gym or binge-watching a good series.",
   hobbies: ["Working out", "Watching movies & TV shows", "Exploring tech"],
   skills: [
-    { name: "C / C++", level: 75, icon: "⚙️" },
-    { name: "Java", level: 70, icon: "☕" },
-    { name: "HTML / CSS", level: 80, icon: "🎨" },
+    { name: "C / C++", level: 75, icon: <Cpu size={17} color="#8b5cf6" /> },
+    { name: "Java", level: 70, icon: <Coffee size={17} color="#8b5cf6" /> },
+    { name: "HTML / CSS", level: 80, icon: <Palette size={17} color="#8b5cf6" /> },
   ],
   contact: {
     email: "Hbondila@gmail.com",
@@ -45,26 +45,29 @@ function SkillBar({ skill, index }) {
 
   return (
     <div ref={ref} style={{
-      background: "white",
-      borderRadius: "16px",
-      padding: "24px 28px",
-      boxShadow: "0 4px 24px rgba(59,130,246,0.07)",
-      border: "1px solid #e0eaff",
+      background: "rgba(255,255,255,0.75)",
+      borderRadius: "20px",
+      padding: "20px 24px",
+      boxShadow: "0 4px 20px rgba(109,40,217,0.08)",
+      border: "2px solid rgba(255,255,255,0.95)",
       animationDelay: `${index * 0.12}s`,
       animation: "fadeUp 0.6s ease both",
     }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <span style={{ fontSize: "22px" }}>{skill.icon}</span>
-          <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600, fontSize: "16px", color: "#1e293b" }}>{skill.name}</span>
+          <span style={{ fontFamily:"'Nunito', sans-serif", fontWeight:800, fontSize:"15px", color:"#2e1065", display:"flex", alignItems:"center", gap:"8px" }}>
+            {skill.icon} {skill.name}
+          </span>
         </div>
-        <span style={{ fontFamily: "'DM Mono', monospace", fontSize: "14px", color: "#3b82f6", fontWeight: 600 }}>{skill.level}%</span>
+        <span style={{ fontFamily:"'DM Mono', monospace", fontSize:"13px", color:"#7c3aed", fontWeight:800, background:"#ede9fe", padding:"2px 10px", borderRadius:"100px" }}>
+          {skill.level}%
+        </span>
       </div>
-      <div style={{ background: "#e0eaff", borderRadius: "100px", height: "8px", overflow: "hidden" }}>
+      <div style={{ background: "#ddd6fe", borderRadius: "100px", height: "9px", overflow: "hidden" }}>
         <div style={{
           width: animated ? `${skill.level}%` : "0%",
           height: "100%",
-          background: "linear-gradient(90deg, #60a5fa, #3b82f6)",
+          background: "linear-gradient(90deg, #c4b5fd, #8b5cf6, #7c3aed)",
           borderRadius: "100px",
           transition: `width 1.1s cubic-bezier(0.4,0,0.2,1) ${index * 0.15}s`,
         }} />
@@ -397,13 +400,23 @@ export default function Portfolio() {
       </Section>
 
       {/* SKILLS */}
-      <Section id="skills" style={{ padding: "80px 24px", maxWidth: "860px", margin: "0 auto" }}>
+      <Section id="skills" style={{ background: "#ede9fe", padding: "80px 24px", maxWidth: "100%", margin: "0 auto" }}>
+        <div style={{ maxWidth: "860px", margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
-          <span style={{ fontSize: "13px", fontWeight: 600, color: "#3b82f6", letterSpacing: "2px", textTransform: "uppercase" }}>What I know</span>
-          <h2 style={{ fontFamily: "'Fraunces', serif", fontWeight: 900, fontSize: "clamp(32px, 5vw, 48px)", letterSpacing: "-1px", marginTop: "8px", color: "#0f172a" }}>
+          <span style={{
+            display:"inline-flex", alignItems:"center", gap:"6px",
+            background:"rgba(139,92,246,0.12)", color:"#7c3aed",
+            fontSize:"12px", fontWeight:800, letterSpacing:"2px",
+            textTransform:"uppercase", borderRadius:"100px",
+            padding:"4px 14px", border:"1.5px solid rgba(139,92,246,0.25)",
+            marginBottom:"10px",
+          }}>
+            <StarIcon /> What I know
+          </span>
+          <h2 style={{ fontFamily:"'Nunito', sans-serif", fontWeight:900, fontSize:"clamp(32px, 5vw, 48px)", letterSpacing:"-1px", marginTop:"8px", color:"#2e1065" }}>
             Skills
           </h2>
-          <p style={{ color: "#64748b", marginTop: "12px", fontSize: "16px" }}>Languages I've been learning and working with</p>
+          <p style={{ color:"#5b21b6", marginTop:"12px", fontSize:"16px", fontWeight:500 }}>Languages I've been learning and working with</p>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           {portfolioData.skills.map((skill, i) => (
@@ -414,17 +427,19 @@ export default function Portfolio() {
         {/* Learning banner */}
         <div style={{
           marginTop: "32px",
-          background: "linear-gradient(135deg, #eff6ff, #dbeafe)",
-          border: "1px solid #bfdbfe",
-          borderRadius: "16px",
-          padding: "24px 28px",
+          background: "linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6))",
+          border: "2px solid rgba(255,255,255,0.9)",
+          borderRadius: "20px",
+          padding: "18px 22px",
           display: "flex", alignItems: "center", gap: "16px",
+          boxShadow: "0 4px 16px rgba(109,40,217,0.1)",
         }}>
-          <span style={{ fontSize: "28px" }}>🚀</span>
+          <Sparkles size={22} color="#7c3aed" style={{ flexShrink:0 }} />
           <div>
-            <div style={{ fontWeight: 700, color: "#1e40af", fontSize: "15px", marginBottom: "4px" }}>Always learning</div>
-            <div style={{ color: "#3b82f6", fontSize: "14px" }}>Exploring data structures, algorithms, and more as a CS freshman — just getting started!</div>
+            <div style={{ fontWeight:800, color:"#4c1d95", fontSize:"14px", marginBottom:"3px" }}>Always learning</div>
+            <div style={{ color:"#6d28d9", fontSize:"13px", fontWeight:500 }}>Exploring data structures, algorithms, and more as a CS freshman — just getting started!</div>
           </div>
+        </div>
         </div>
       </Section>
 
