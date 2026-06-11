@@ -76,6 +76,18 @@ function SkillBar({ skill, index }) {
   );
 }
 
+function WaveDivider({ from, to }) {
+  return (
+    <div style={{ background: from, lineHeight: 0, display: "block" }}>
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" style={{ width: "100%", height: "70px", display: "block" }}>
+        <path d="M0,35 C360,8 720,58 1080,32 C1260,19 1380,45 1440,35 L1440,70 L0,70 Z" fill={to} opacity="0.35"/>
+        <path d="M0,48 C240,22 480,64 720,46 C960,28 1200,60 1440,48 L1440,70 L0,70 Z" fill={to} opacity="0.55"/>
+        <path d="M0,58 C180,44 360,66 540,56 C720,46 900,62 1080,54 C1260,46 1380,60 1440,58 L1440,70 L0,70 Z" fill={to} opacity="1"/>
+      </svg>
+    </div>
+  );
+}
+
 function Section({ id, children, style = {}, innerStyle = {} }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -89,13 +101,13 @@ function Section({ id, children, style = {}, innerStyle = {} }) {
   }, []);
 
   return (
-    <section id={id} ref={ref} style={{
-      opacity: visible ? 1 : 0,
-      transform: visible ? "translateY(0)" : "translateY(32px)",
-      transition: "opacity 0.7s ease, transform 0.7s ease",
-      ...style
-    }}>
-      <div style={innerStyle}>
+    <section id={id} ref={ref} style={style}>
+      <div style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(32px)",
+        transition: "opacity 0.7s ease, transform 0.7s ease",
+        ...innerStyle
+      }}>
         {children}
       </div>
     </section>
@@ -130,11 +142,11 @@ export default function Portfolio() {
   const navLinks = ["home", "about", "skills", "contact"];
 
   return (
-    <div style={{ fontFamily: "'Nunito', sans-serif", background: "#f5f3ff", minHeight: "100vh", color: "#2e1065" }}>
+    <div style={{ fontFamily: "'Nunito', sans-serif", background: "#f5f3ff", minHeight: "100%", color: "#2e1065" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        html, body { scroll-behavior: smooth; background: #f5f3ff; }
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(24px); }
           to { opacity: 1; transform: translateY(0); }
@@ -329,8 +341,10 @@ export default function Portfolio() {
         </div>
 
         {/* Wavy divider */}
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" style={{ position:"absolute", bottom:0, left:0, right:0, width:"100%", display:"block" }} xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,24 C240,48 480,0 720,24 C960,48 1200,0 1440,24 L1440,48 L0,48 Z" fill="#f5f3ff"/>
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none" style={{ position:"absolute", bottom:0, left:0, right:0, width:"100%", height:"70px", display:"block" }} xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,35 C360,8 720,58 1080,32 C1260,19 1380,45 1440,35 L1440,70 L0,70 Z" fill="#f5f3ff" opacity="0.35"/>
+          <path d="M0,48 C240,22 480,64 720,46 C960,28 1200,60 1440,48 L1440,70 L0,70 Z" fill="#f5f3ff" opacity="0.55"/>
+          <path d="M0,58 C180,44 360,66 540,56 C720,46 900,62 1080,54 C1260,46 1380,60 1440,58 L1440,70 L0,70 Z" fill="#f5f3ff" opacity="1"/>
         </svg>
       </section>
 
@@ -407,6 +421,8 @@ export default function Portfolio() {
         </div>
       </Section>
 
+      <WaveDivider from="#f5f3ff" to="#ede9fe" />
+
       {/* SKILLS */}
       <Section id="skills"
         style={{ background: "#ede9fe" }}
@@ -452,9 +468,11 @@ export default function Portfolio() {
         </div>
       </Section>
 
+      <WaveDivider from="#ede9fe" to="#fdf6ee" />
+
       {/* CONTACT */}
       <Section id="contact"
-        style={{ background: "#f5f3ff" }}
+        style={{ background: "#fdf6ee" }}
         innerStyle={{ padding: "80px 24px 100px", maxWidth: "660px", margin: "0 auto" }}
       >
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
