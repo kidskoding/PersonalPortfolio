@@ -460,7 +460,7 @@ export default function Portfolio() {
           display: "flex", alignItems: "center", gap: "16px",
           boxShadow: "0 4px 16px rgba(109,40,217,0.1)",
         }}>
-          <Sparkles size={22} color="#7c3aed" style={{ flexShrink:0 }} />
+          <GraduationCap size={22} color="#7c3aed" style={{ flexShrink:0 }} />
           <div>
             <div style={{ fontWeight:800, color:"#4c1d95", fontSize:"14px", marginBottom:"3px" }}>Always learning</div>
             <div style={{ color:"#6d28d9", fontSize:"13px", fontWeight:500 }}>Exploring data structures, algorithms, and more as a CS freshman — just getting started!</div>
